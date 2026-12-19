@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suryalogix Solar Monitoring Library</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    color: #263445;
+}
+
+/* HEADER */
+.header {
+    height: 75px;
+    background: #103858;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.header small {
+    color: #d4e5f3;
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: flex;
+    height: calc(100vh - 75px);
+    min-height: 0;
+}
+
+/* LEFT SIDEBAR */
+.sidebar {
+    width: 310px;
+    min-width: 280px;
+    background: white;
+    border-right: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.sidebar-heading {
+    padding: 20px;
+    color: #103858;
+    flex-shrink: 0;
+}
+
+.sidebar-heading h3 {
+    margin-bottom: 6px;
+}
+
+.sidebar-heading p {
+    font-size: 12px;
+    color: #777;
+}
+
+.search-box {
+    padding: 0 15px 15px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #1478ae;
+}
+
+.site-list {
+    overflow-y: auto;
+    padding: 0 12px 15px;
+    flex: 1;
+    min-height: 0;
+}
+
+/* SITE BUTTONS */
+.site {
+    width: 100%;
+    background: #f7f9fb;
+    border: 1px solid #e5e9ee;
+    border-radius: 7px;
+    padding: 13px;
+    margin-bottom: 9px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.site:hover {
+    background: #eaf3fa;
+}
+
+.site.active {
+    background: #e3f0fa;
+    border-left: 4px solid #1478ae;
+}
+
+.site-name {
+    display: block;
+    color: #103858;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.site-description {
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #687788;
+}
+
+/* RIGHT CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* WELCOME PAGE */
+.welcome {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px;
+    background: white;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    color: #103858;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #667788;
+    line-height: 1.7;
+}
+
+/* REPORT SECTION - MAIN FIX */
+#reportSection {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.content-header {
+    background: white;
+    padding: 18px 25px;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+}
+
+.content-header h2 {
+    color: #103858;
+    font-size: 21px;
+}
+
+.content-header p {
+    font-size: 13px;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* TOOLBAR */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #f8fafc;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.toolbar button {
+    background: #103858;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 17px;
+    cursor: pointer;
+}
+
+.toolbar button:hover {
+    background: #1478ae;
+}
+
+.toolbar button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+}
+
+#pageNumber {
+    font-size: 13px;
+    color: #555;
+}
+
+/* PDF VIEWER - MAIN FIX */
+.pdf-container {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    padding: 12px;
+    background: #e9edf1;
+    overflow: hidden;
+}
+
+#pdfViewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+    border-radius: 5px;
+}
+
+/* HIDDEN */
+.hidden {
+    display: none !important;
+}
+
+.no-results {
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+/* MOBILE */
+@media(max-width: 750px) {
+
+    .container {
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 75px);
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        height: 300px;
+        flex-shrink: 0;
+    }
+
+    .site-list {
+        max-height: 220px;
+    }
+
+    .main-content {
+        height: 75vh;
+        min-height: 500px;
+        flex: none;
+    }
+
+    .header {
+        padding: 12px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .header small {
+        font-size: 10px;
+    }
+
+    .content-header h2 {
+        font-size: 18px;
+    }
+
+    .toolbar {
+        padding: 10px;
+    }
+
+    .toolbar button {
+        padding: 9px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div>
+        <div class="logo">☀ SURYALOGIX</div>
+        <small>Solar Monitoring Library</small>
+    </div>
+
+    <div>
+        <small>Solar Energy Documentation</small>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- LEFT PANEL -->
+    <aside class="sidebar">
+
+        <div class="sidebar-heading">
+            <h3>Available Sites</h3>
+            <p>Select a site to view its solar monitoring report.</p>
+        </div>
+
+        <div class="search-box">
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search site name..."
+            >
+        </div>
+
+        <div class="site-list" id="siteList"></div>
+
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="main-content">
+
+        <div id="welcome" class="welcome">
+            <div>
+                <h1>Solar Monitoring Library</h1>
+                <p>
+                    Welcome to the Suryalogix Solar Monitoring Library.
+                    <br>
+                    Select any site from the left panel to view
+                    its dashboard, pictures, graphs and reports.
+                </p>
+            </div>
+        </div>
+
+        <div id="reportSection" class="hidden">
+
+            <div class="content-header">
+                <h2 id="reportTitle">Site Name</h2>
+                <p id="reportDescription">Site description</p>
+            </div>
+
+            <div class="toolbar">
+
+                <button id="previousButton" onclick="previousPage()">
+                    ← Previous
+                </button>
+
+                <span id="pageNumber">Page 1</span>
+
+                <button id="nextButton" onclick="nextPage()">
+                    Next →
+                </button>
+
+            </div>
+
+            <div class="pdf-container">
+                <iframe
+                    id="pdfViewer"
+                    title="Solar monitoring report">
+                </iframe>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+/* =====================================
+   SITE INFORMATION
+===================================== */
+
+const sites = [
+
+{
+    name: "Hospital Parking",
+    description: "Solar monitoring and energy performance at the hospital parking area.",
+    file: "Hospital%20Parking.pdf"
+},
+
+{
+    name: "HSS Building",
+    description: "Solar energy generation and performance monitoring of the HSS building.",
+    file: "HSS_Building.pdf"
+},
+
+{
+    name: "KV Prayer Hall",
+    description: "Solar monitoring dashboard for the KV prayer hall.",
+    file: "KV_prayer_hall.pdf"
+},
+
+{
+    name: "KV School",
+    description: "Solar energy monitoring and performance of the KV school building.",
+    file: "KV_school.pdf"
+},
+
+{
+    name: "Mechanical Extension",
+    description: "Solar generation and performance monitoring of the Mechanical Extension building.",
+    file: "Meachanical_Extension.pdf"
+},
+
+{
+    name: "New Guest House",
+    description: "Solar monitoring report for the new guest house.",
+    file: "New_guest_house.pdf"
+},
+
+{
+    name: "New SAC",
+    description: "Solar energy monitoring and performance of the New SAC building.",
+    file: "New_Sac.pdf"
+},
+
+{
+    name: "Physics Building",
+    description: "Solar generation and monitoring report for the Physics building.",
+    file: "Physics.pdf"
+},
+
+{
+    name: "Suryalog Consolidated",
+    description: "Consolidated solar monitoring report covering 16 locations.",
+    file: "Suryalog%20Consolidated%20%2816%20Location%29.pdf"
+},
+
+{
+    name: "Akshara School",
+    description: "Solar energy monitoring and performance report for Akshara School.",
+    file: "Akshara%20School.pdf"
+}
+
+];
+
+
+/* =====================================
+   WEBSITE NAVIGATION
+===================================== */
+
+const siteList = document.getElementById("siteList");
+
+let currentSite = 0;
+let currentPage = 1;
+
+
+/* SHOW ALL SITE NAMES */
+
+function displaySites(filter = "") {
+
+    siteList.innerHTML = "";
+
+    let found = 0;
+
+    sites.forEach((site, index) => {
+
+        const matches =
+            site.name.toLowerCase().includes(filter.toLowerCase()) ||
+            site.description.toLowerCase().includes(filter.toLowerCase());
+
+        if (!matches) return;
+
+        found++;
+
+        const button = document.createElement("button");
+
+        button.className = "site";
+
+        if (
+            index === currentSite &&
+            !document.getElementById("reportSection")
+                .classList.contains("hidden")
+        ) {
+            button.classList.add("active");
+        }
+
+        const name = document.createElement("span");
+        name.className = "site-name";
+        name.textContent = site.name;
+
+        const description = document.createElement("span");
+        description.className = "site-description";
+        description.textContent = site.description;
+
+        button.appendChild(name);
+        button.appendChild(description);
+
+        button.onclick = function() {
+            openSite(index);
+        };
+
+        siteList.appendChild(button);
+
+    });
+
+    if (found === 0) {
+        siteList.innerHTML =
+            '<div class="no-results">No matching site found.</div>';
+    }
+
+}
+
+
+/* OPEN SELECTED PDF */
+
+function openSite(index) {
+
+    currentSite = index;
+    currentPage = 1;
+
+    const site = sites[index];
+
+    document.getElementById("welcome")
+        .classList.add("hidden");
+
+    document.getElementById("reportSection")
+        .classList.remove("hidden");
+
+    document.getElementById("reportTitle")
+        .textContent = site.name;
+
+    document.getElementById("reportDescription")
+        .textContent = site.description;
+
+    loadPDF();
+
+    displaySites(
+        document.getElementById("searchInput").value
+    );
+
+}
+
+
+/* LOAD PDF PAGE */
+
+function loadPDF() {
+
+    const site = sites[currentSite];
+
+    const pdfPath = "pdfs/" + site.file;
+
+    document.getElementById("pdfViewer").src =
+        pdfPath + "#page=" + currentPage + "&toolbar=1&navpanes=0";
+
+    document.getElementById("pageNumber").textContent =
+        "Page " + currentPage;
+
+    document.getElementById("previousButton").disabled =
+        currentPage <= 1;
+
+}
+
+
+/* NEXT PAGE */
+
+function nextPage() {
+
+    currentPage++;
+
+    loadPDF();
+
+}
+
+
+/* PREVIOUS PAGE */
+
+function previousPage() {
+
+    if (currentPage > 1) {
+
+        currentPage--;
+
+        loadPDF();
+
+    }
+
+}
+
+
+/* SEARCH SITES */
+
+document.getElementById("searchInput")
+.addEventListener("input", function() {
+
+    displaySites(this.value);
+
+});
+
+
+/* INITIALIZE WEBSITE */
+
+displaySites();
+
+</script>
+
+</body>
+</html>
